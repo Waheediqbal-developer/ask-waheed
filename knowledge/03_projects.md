@@ -29,10 +29,10 @@ June 2023 to June 2024. BS final year project at Virtual University of Pakistan.
 - Reached 92% test accuracy on diverse image datasets.
 
 ## Payroll Agent (verify hours, pay with approval)
-AI agent built in December 2026 for Waheed's own month-end payroll: he manages a small remote team working on Turing projects (Astra SBS and User_Evals), where employees log tasks in their own Google Sheets and Turing reports approved hours per Turing account.
-- Reads Turing's approval reports from the agent's own inbox: Astra spreadsheets and User_Evals work-summary emails.
+AI agent built in December 2026 for Waheed's own month-end payroll: he manages a small remote team on client projects, where employees log tasks in their own Google Sheets and the client (Turing) reports approved hours per work account.
+- Reads the client's approval reports from the agent's own inbox: half-month spreadsheets and work-summary emails.
 - Checks each employee's sheet: duplicate tasks, tasks already paid in an earlier run, invalid approval dates, missing status, unusual minutes learned per employee and batch, and double payments in past pay runs.
-- Reconciles sheet hours with Turing's approved hours per account and window, adding up employees who share an account, and explains each difference down to the sheet row.
+- Reconciles sheet hours with the client's approved hours per account and window, adding up employees who share an account, and explains each difference down to the sheet row.
 - Prepares the pay run in USD and PKR, PDF invoices and payment emails; nothing is paid or sent until the manager clicks Approve. The language model has no tool that can approve, and each approval works once.
 - Evaluation: found all 14 known problems in the demo data with 100% precision; detected 343 of 350 injected mistakes (98%) with zero false alarms on untouched rows; runs in CI.
 - Stack: Python, tool-calling agent with Groq gpt-oss-120b and Gemini fallback, FastAPI, openpyxl, IMAP/SMTP, fpdf2, pytest, GitHub Actions, Vercel. Demo data is de-identified from real sheets.
