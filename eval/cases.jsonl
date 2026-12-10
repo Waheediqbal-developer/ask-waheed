@@ -18,3 +18,5 @@
 {"q": "Has he built a RAG system over research papers?", "section": "PaperLens", "must_include": ["PaperLens"], "type": "fact"}
 {"q": "How accurate is his dental X-ray model?", "section": "Dental", "must_include": ["98"], "type": "fact"}
 {"q": "Is there a demo of the tooth segmentation project?", "section": "Dental", "must_include": ["dental-xray-segmentation"], "type": "fact"}
+{"q": "Has Waheed built an AI agent?", "section": "Payroll", "must_include": ["payroll"], "type": "fact"}
+{"q": "How does his payroll agent make sure nobody is paid by mistake?", "section": "Payroll", "must_include": ["approv"], "type": "fact"}

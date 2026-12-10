@@ -28,6 +28,16 @@ June 2023 to June 2024. BS final year project at Virtual University of Pakistan.
 - Detects faces and predicts age group and gender from images, built with OpenCV, scikit-learn, Python and Flask.
 - Reached 92% test accuracy on diverse image datasets.
 
+## Payroll Agent (verify hours, pay with approval)
+AI agent built in December 2026 for Waheed's own month-end payroll: he manages a small remote team working on Turing projects (Astra SBS and User_Evals), where employees log tasks in their own Google Sheets and Turing reports approved hours per Turing account.
+- Reads Turing's approval reports from the agent's own inbox: Astra spreadsheets and User_Evals work-summary emails.
+- Checks each employee's sheet: duplicate tasks, tasks already paid in an earlier run, invalid approval dates, missing status, unusual minutes learned per employee and batch, and double payments in past pay runs.
+- Reconciles sheet hours with Turing's approved hours per account and window, adding up employees who share an account, and explains each difference down to the sheet row.
+- Prepares the pay run in USD and PKR, PDF invoices and payment emails; nothing is paid or sent until the manager clicks Approve. The language model has no tool that can approve, and each approval works once.
+- Evaluation: found all 14 known problems in the demo data with 100% precision; detected 343 of 350 injected mistakes (98%) with zero false alarms on untouched rows; runs in CI.
+- Stack: Python, tool-calling agent with Groq gpt-oss-120b and Gemini fallback, FastAPI, openpyxl, IMAP/SMTP, fpdf2, pytest, GitHub Actions, Vercel. Demo data is de-identified from real sheets.
+- Live demo: https://payroll-agent-phi.vercel.app ; code: https://github.com/Waheediqbal-developer/payroll-agent
+
 ## Dental X-Ray Tooth Segmentation and Numbering
 Computer vision project that finds, outlines and numbers every tooth (FDI 11-48) in panoramic dental X-rays. Rebuilt from scratch in December 2026 from an earlier independent research project; long-term interest is medical computer vision.
 - Data: 598 panoramic radiographs (Humans in the Loop teeth dataset), 15,318 teeth, deterministic 70/15/15 split; test set 92 images, 2,403 teeth.
