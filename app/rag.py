@@ -14,7 +14,9 @@ to start because of the embedding model.
 from __future__ import annotations
 
 import logging
+import os
 import re
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -75,9 +77,15 @@ class DenseIndex:
     """Thin wrapper around fastembed (ONNX, CPU-friendly, no torch)."""
 
     def __init__(self, texts: list[str], model_name: str):
+        # Serverless hosts (e.g. Vercel) only allow writing to /tmp, so keep every
+        # model/download cache there unless the environment already says otherwise.
+        tmp = tempfile.gettempdir()
+        os.environ.setdefault("HF_HOME", os.path.join(tmp, "hf_home"))
+        cache_dir = os.getenv("FASTEMBED_CACHE_PATH", os.path.join(tmp, "fastembed_cache"))
+
         from fastembed import TextEmbedding  # imported lazily: optional dependency
 
-        self.model = TextEmbedding(model_name=model_name)
+        self.model = TextEmbedding(model_name=model_name, cache_dir=cache_dir)
         self.matrix = self._embed(texts)
 
     def _embed(self, texts: list[str]) -> np.ndarray:
@@ -105,11 +113,13 @@ class Retriever:
             raise ValueError(f"No knowledge chunks found in {knowledge_dir}")
         self.bm25 = BM25Okapi([tokenize(c.indexed_text) for c in self.chunks])
         self.dense: DenseIndex | None = None
+        self.dense_error: str | None = None
         if embed_model:
             try:
                 self.dense = DenseIndex([c.indexed_text for c in self.chunks], embed_model)
                 log.info("Dense index ready (%s)", embed_model)
             except Exception as e:  # network or model problems: degrade, don't crash
+                self.dense_error = f"{type(e).__name__}: {e}"[:300]
                 log.warning("Dense retrieval disabled, using BM25 only: %s", e)
 
     @property

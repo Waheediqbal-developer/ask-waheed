@@ -76,8 +76,11 @@ def client_id(request: Request) -> str:
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "retrieval": retriever.mode, "chunks": len(retriever.chunks),
+    info = {"status": "ok", "retrieval": retriever.mode, "chunks": len(retriever.chunks),
             "providers": [p.name for p in llm.providers]}
+    if retriever.dense_error:
+        info["dense_error"] = retriever.dense_error  # why we fell back to BM25
+    return info
 
 
 @app.post("/api/chat", response_model=ChatResponse)
