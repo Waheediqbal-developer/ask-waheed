@@ -50,8 +50,8 @@ pytest -q
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GROQ_API_KEY` / `GROQ_MODEL` | – / `openai/gpt-oss-120b` | Primary LLM |
-| `GEMINI_API_KEY` / `GEMINI_MODEL` | – / `gemini-2.5-flash` | Fallback LLM |
+| `GROQ_API_KEY` / `GROQ_MODEL` | – / `openai/gpt-oss-120b,openai/gpt-oss-20b` | Primary LLM (comma-separated models are tried in order) |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | – / `gemini-flash-latest,...` | Fallback LLM |
 | `ALLOWED_ORIGINS` | GitHub Pages site + localhost | CORS allow-list |
 | `RATE_LIMIT_PER_MIN` | `8` | Questions per visitor per minute |
 | `EMBED_MODEL` | `BAAI/bge-small-en-v1.5` | Empty string = BM25 only |
