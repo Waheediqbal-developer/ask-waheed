@@ -28,9 +28,12 @@ June 2023 to June 2024. BS final year project at Virtual University of Pakistan.
 - Detects faces and predicts age group and gender from images, built with OpenCV, scikit-learn, Python and Flask.
 - Reached 92% test accuracy on diverse image datasets.
 
-## Dental X-Ray Segmentation (in progress)
-Independent research project, started June 2025, now being rebuilt from scratch for publication and a public demo.
-- Segments individual teeth in panoramic dental X-rays.
-- Evaluated YOLOv8 segmentation, Mask R-CNN and watershed post-processing; analysed failure cases such as ambiguous tooth boundaries.
-- Studying transformer-based segmentation (Mask2Former-style models) to overcome CNN limitations.
-- Long-term interest: medical computer vision.
+## Dental X-Ray Tooth Segmentation and Numbering
+Computer vision project that finds, outlines and numbers every tooth (FDI 11-48) in panoramic dental X-rays. Rebuilt from scratch in December 2026 from an earlier independent research project; long-term interest is medical computer vision.
+- Data: 598 panoramic radiographs (Humans in the Loop teeth dataset), 15,318 teeth, deterministic 70/15/15 split; test set 92 images, 2,403 teeth.
+- Models compared with identical settings on a free Kaggle T4: YOLO26s-seg, YOLO26m-seg and YOLO11m-seg at 1024 px.
+- Best small model (YOLO26s-seg, 11.5M parameters): mask mAP@50 0.940, mAP@50-95 0.601, finds 98.2% of teeth, numbering accuracy 89.5%, Dice 0.895, 72 ms per image on a T4. The medium models were within about 1 point on every metric.
+- Own evaluation: Hungarian matching of predicted to true teeth, separating detection from numbering, plus a numbering confusion matrix.
+- Error analysis: 96-98% of numbering errors are off by one tooth in the same arch; zero left-right mirror errors because horizontal-flip augmentation was disabled.
+- Exported to ONNX and runs entirely in the browser with ONNX Runtime Web; a numpy reference of the post-processing matches Ultralytics.
+- Live demo: https://waheediqbal-developer.github.io/dental-xray-segmentation/ ; code: https://github.com/Waheediqbal-developer/dental-xray-segmentation ; model: https://huggingface.co/Waheed007/dental-teeth-yolo26s-seg
