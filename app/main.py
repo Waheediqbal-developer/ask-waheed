@@ -8,6 +8,9 @@ Endpoints
 from __future__ import annotations
 
 import logging
+import shutil
+import tempfile
+import urllib.request
 import os
 import time
 from collections import defaultdict, deque
@@ -27,7 +30,7 @@ log = logging.getLogger("ask-waheed")
 KNOWLEDGE_DIR = Path(os.getenv("KNOWLEDGE_DIR", Path(__file__).resolve().parent.parent / "knowledge"))
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5") or None
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv(
-    "ALLOWED_ORIGINS", "https://waheediqbal-developer.github.io,http://localhost:8000,http://127.0.0.1:8000"
+    "ALLOWED_ORIGINS", "https://waheed-iqbal.vercel.app,https://waheediqbal-developer.github.io,http://localhost:8000,http://127.0.0.1:8000"
 ).split(",") if o.strip()]
 RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MIN", "8"))
 MAX_MESSAGE_CHARS = 500
@@ -39,7 +42,35 @@ app.add_middleware(
     allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
 )
 
-retriever = Retriever(KNOWLEDGE_DIR, EMBED_MODEL)
+# The portfolio publishes its current content as markdown. Index it alongside the bundled
+# notes so the chatbot stays in step with the website; fall back to the notes if it's down.
+LIVE_KNOWLEDGE_URL = os.getenv("PORTFOLIO_KNOWLEDGE_URL", "https://waheed-iqbal.vercel.app/api/knowledge")
+knowledge_source = "bundled"
+
+
+def build_knowledge_dir() -> Path:
+    global knowledge_source
+    if not LIVE_KNOWLEDGE_URL:
+        return KNOWLEDGE_DIR
+    try:
+        req = urllib.request.Request(LIVE_KNOWLEDGE_URL, headers={"User-Agent": "ask-waheed"})
+        with urllib.request.urlopen(req, timeout=4) as r:
+            text = r.read(300_000).decode("utf-8")
+        if not text.startswith("# "):
+            raise ValueError("unexpected content")
+        d = Path(tempfile.mkdtemp(prefix="knowledge_"))
+        for p in KNOWLEDGE_DIR.glob("*.md"):
+            shutil.copy(p, d / p.name)
+        (d / "90_portfolio_live.md").write_text(text, encoding="utf-8")
+        knowledge_source = "bundled + live portfolio"
+        log.info("Loaded live portfolio knowledge (%d chars)", len(text))
+        return d
+    except Exception as e:  # never fail startup because the website is unreachable
+        log.warning("Live portfolio knowledge unavailable (%s); using bundled notes only", e)
+        return KNOWLEDGE_DIR
+
+
+retriever = Retriever(build_knowledge_dir(), EMBED_MODEL)
 llm = LLMClient(providers_from_env())
 _hits: dict[str, deque] = defaultdict(deque)
 
@@ -76,7 +107,7 @@ def client_id(request: Request) -> str:
 
 @app.get("/health")
 def health():
-    info = {"status": "ok", "retrieval": retriever.mode, "chunks": len(retriever.chunks),
+    info = {"status": "ok", "retrieval": retriever.mode, "chunks": len(retriever.chunks), "knowledge": knowledge_source,
             "providers": [p.name for p in llm.providers]}
     if retriever.dense_error:
         info["dense_error"] = retriever.dense_error  # why we fell back to BM25

@@ -2,6 +2,7 @@ import os
 
 os.environ["EMBED_MODEL"] = ""          # BM25 only: fast, no model download in CI
 os.environ["RATE_LIMIT_PER_MIN"] = "3"
+os.environ["PORTFOLIO_KNOWLEDGE_URL"] = ""  # tests use the bundled notes only
 
 from fastapi.testclient import TestClient  # noqa: E402
 
