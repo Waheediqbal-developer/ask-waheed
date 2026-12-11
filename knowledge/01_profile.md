@@ -13,7 +13,9 @@ Waheed is looking for AI Engineer, LLM Engineer, Machine Learning Engineer and C
 - Won 2nd place out of 53 participants at GIKI's national Deep Neural Network Bootcamp 2024.
 
 ## Contact
-- Email: waheediqbal0002@gmail.com
+- Email: waheed.src@gmail.com
+- WhatsApp: +92 306 5201619
+- Portfolio: https://waheed-iqbal.vercel.app
 - LinkedIn: https://linkedin.com/in/waheed--iqbal
 - GitHub: https://github.com/Waheediqbal-developer
 - Hugging Face: https://huggingface.co/Waheed007

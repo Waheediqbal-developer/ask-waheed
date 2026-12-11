@@ -37,7 +37,8 @@ AI agent built in December 2026 for month-end payroll at a services company, ins
 - Stack: Python, tool-calling agent with Groq gpt-oss-120b and Gemini fallback, FastAPI, openpyxl, IMAP/SMTP, fpdf2, pytest, GitHub Actions, Vercel.
 - Live demo: https://payroll-agent-phi.vercel.app ; code: https://github.com/Waheediqbal-developer/payroll-agent
 
-## Dental X-Ray Tooth Segmentation and Numbering
+## Dental X-Ray Tooth Segmentation and Numbering (computer vision project)
+Waheed's main computer vision project: a YOLO26 segmentation model he trained to detect, segment and number teeth in dental X-rays, running in the browser with ONNX.
 Computer vision project that finds, outlines and numbers every tooth (FDI 11-48) in panoramic dental X-rays. Rebuilt from scratch in December 2026 from an earlier independent research project; long-term interest is medical computer vision.
 - Data: 598 panoramic radiographs (Humans in the Loop teeth dataset), 15,318 teeth, deterministic 70/15/15 split; test set 92 images, 2,403 teeth.
 - Models compared with identical settings on a free Kaggle T4: YOLO26s-seg, YOLO26m-seg and YOLO11m-seg at 1024 px.
