@@ -28,14 +28,13 @@ June 2023 to June 2024. BS final year project at Virtual University of Pakistan.
 - Detects faces and predicts age group and gender from images, built with OpenCV, scikit-learn, Python and Flask.
 - Reached 92% test accuracy on diverse image datasets.
 
-## Payroll Agent (verify hours, pay with approval)
-AI agent built in December 2026 for Waheed's own month-end payroll: he manages a small remote team on client projects, where employees log tasks in their own Google Sheets and the client (Turing) reports approved hours per work account.
-- Reads the client's approval reports from the agent's own inbox: half-month spreadsheets and work-summary emails.
-- Checks each employee's sheet: duplicate tasks, tasks already paid in an earlier run, invalid approval dates, missing status, unusual minutes learned per employee and batch, and double payments in past pay runs.
-- Reconciles sheet hours with the client's approved hours per account and window, adding up employees who share an account, and explains each difference down to the sheet row.
-- Prepares the pay run in USD and PKR, PDF invoices and payment emails; nothing is paid or sent until the manager clicks Approve. The language model has no tool that can approve, and each approval works once.
-- Evaluation: found all 14 known problems in the demo data with 100% precision; detected 343 of 350 injected mistakes (98%) with zero false alarms on untouched rows; runs in CI.
-- Stack: Python, tool-calling agent with Groq gpt-oss-120b and Gemini fallback, FastAPI, openpyxl, IMAP/SMTP, fpdf2, pytest, GitHub Actions, Vercel. Demo data is de-identified from real sheets.
+## Payroll Agent (payroll that checks itself before anyone is paid)
+AI agent built in December 2026 for month-end payroll at a services company, inspired by Waheed's own experience managing a small remote team. The public demo uses a fictional company, Nimbus AI.
+- Employees log tasks (date, task id, minutes, status) in their own sheets; the client reports approved hours per work account by spreadsheet or summary email; several employees can share an account.
+- The agent reads the client's reports from its own inbox, checks each employee's sheet (duplicate tasks, tasks already paid in an earlier run, invalid approval dates, missing status, unusual task lengths learned per employee and batch, double payments in past pay runs), and reconciles sheet hours with approved hours per account and period, explaining each difference down to the sheet row.
+- It prepares the pay run in USD and PKR, PDF statements and payment emails; nothing is paid or sent until the manager clicks Approve. The language model has no tool that can approve, and each approval works once.
+- Evaluation: all 14 known problems in the demo data found with 100% precision; 98.6% of injected mistakes detected with zero false alarms; runs in CI.
+- Stack: Python, tool-calling agent with Groq gpt-oss-120b and Gemini fallback, FastAPI, openpyxl, IMAP/SMTP, fpdf2, pytest, GitHub Actions, Vercel.
 - Live demo: https://payroll-agent-phi.vercel.app ; code: https://github.com/Waheediqbal-developer/payroll-agent
 
 ## Dental X-Ray Tooth Segmentation and Numbering
